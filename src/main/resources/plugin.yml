@@ -1,0 +1,32 @@
+name: SimpleShop
+version: 1.0
+main: it.tuoserver.simpleshop.SimpleShop
+api-version: 1.16
+author: TuoNome
+description: Sistema di Shop e Economia personalizzabile
+
+commands:
+  shop:
+    description: Apre il negozio del server
+    usage: /shop
+  shopreload:
+    description: Ricarica il file config.yml dello shop
+    usage: /shopreload
+    permission: simpleshop.admin
+  soldi:
+    description: Controlla il tuo saldo o quello di un altro giocatore
+    usage: /soldi [giocatore]
+    aliases: [money, balance, bal]
+  paga:
+    description: Invia soldi a un altro giocatore
+    usage: /paga <giocatore> <importo>
+    aliases: [pay]
+  eco:
+    description: Gestisce i soldi dei giocatori (Admin)
+    usage: /eco <give|take|set> <giocatore> <importo>
+    permission: simpleshop.admin
+
+permissions:
+  simpleshop.admin:
+    description: Permette di usare /shopreload e /eco
+    default: op
