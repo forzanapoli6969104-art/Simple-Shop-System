@@ -64,7 +64,7 @@ If you encounter bugs or have suggestions:
 
 ## License
 
-SimpleShop is distributed under the **SimpleShop Attribution License (SSAL) v1.0**.
+SimpleShop is distributed under the **SimpleShop Attribution License (SSAL) v2.1**.
 
 You are allowed to use and modify the source code, provided that you comply with the license terms.
 
@@ -78,5 +78,5 @@ See the [LICENSE](LICENSE) file for the complete terms.
 
 ---
 
-**Developed by [YOUR NAME / GITHUB USERNAME]**
+**Developed by Federico Fernetti/forzanapoli6969104-art**
 
