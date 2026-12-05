@@ -1,81 +1,134 @@
-SimpleShop Attribution License (SSAL) v1.1
+SimpleShop Attribution License (SSAL) v2.0
 
-Copyright (c) 2026 Federico Fernetti (https://github.com/forzanapoli6969104-art)
+Copyright (c) 2026 Federico Fernetti  
+Original project: https://github.com/forzanapoli6969104-art
 
 1. GRANT OF PERMISSION
 
-Permission is granted, free of charge, to any person obtaining a copy of
-this software and associated files (the "Software") to use, copy, modify,
-merge, publish, distribute, sublicense, and sell copies of the Software,
-including for commercial purposes, subject to the conditions below.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and its associated files (the "Software"), to use, reproduce, modify, merge, publish, distribute, sublicense, and sell copies of the Software, including for commercial purposes, subject to the terms and conditions of this license.
 
-2. ATTRIBUTION CONDITIONS
+This permission applies to both the original Software and derivative works, provided that all applicable conditions of this license are respected.
 
-If you distribute the Software or any derivative work, in source or
-compiled form, you must:
+2. ATTRIBUTION REQUIREMENTS
 
-(a) retain all copyright notices and include a copy of this license;
+Any person or organization that redistributes, publishes, incorporates, or makes a derivative work of the Software must provide clear and reasonable attribution to the original author.
 
-(b) include the following notice in your README or equivalent
-    documentation:
-    "This project includes SimpleShop by Federico Fernetti
-    (https://github.com/forzanapoli6969104-art), licensed under the
-    SimpleShop Attribution License."
+The following requirements apply:
 
-(c) if your project is an application used by end users, display the
-    credit "Based on SimpleShop" with a link to
-    https://github.com/forzanapoli6969104-art on an About, Credits, or
-    footer page reachable within two clicks of the main page.
+(a) Copyright preservation
 
-You may not remove, hide, or alter copyright notices or attribution.
+All existing copyright notices, author credits, and references to the original project must be retained.
 
-3. HOSTED USE
+(b) License inclusion**
 
-If you run the Software (modified or not) to provide a service to others
-without distributing copies of it, only condition 2(c) applies. You are
-not required to publish your source code.
+A complete copy of this license must accompany every redistribution of the Software, whether in source code or compiled form.
 
-4. MODIFICATIONS
+(c) Documentation attribution
 
-Modified files must carry a prominent notice stating that they were
-changed, by whom, and when, or the changes must be listed in a CHANGES
-file. You keep the copyright in your own modifications and may license
-them under additional terms, provided the portions derived from the
-Software remain under this license.
+The README or equivalent documentation of any project containing or derived from the Software must include the following notice:
+
+"This project includes or is based on SimpleShop by Federico Fernetti (https://github.com/forzanapoli6969104-art), licensed under the SimpleShop Attribution License (SSAL)."
+
+(d) Application and plugin attribution
+
+If the Software is incorporated into an application, plugin, or other software intended for end users, the following credit must be displayed in a reasonably accessible location:
+
+"Based on SimpleShop by Federico Fernetti"
+
+The credit must include a clickable link to:
+
+https://github.com/forzanapoli6969104-art
+
+Acceptable locations include an About page, Credits page, documentation, plugin information page, or equivalent location.
+
+For Minecraft plugins, attribution in the plugin documentation or an accessible credits page is acceptable.
+
+(e) No removal or concealment
+
+No person may intentionally remove, conceal, misrepresent, or alter the original copyright notices or required attribution.
+
+3. HOSTED AND SERVER USE
+
+If the Software, modified or unmodified, is operated to provide a service to other people without distributing copies of the Software, the operator must:
+
+(a) Preserve the original copyright notices within the Software.
+
+(b) Provide attribution in publicly accessible documentation, a credits page, or an equivalent location.
+
+(c) Include a link to the original SimpleShop repository.
+
+This section applies to hosted applications, online services, Minecraft servers, and other server-based uses.
+
+Operating a server using the Software does not, by itself, create an obligation to publish its source code.
+
+4. MODIFICATIONS AND DERIVATIVE WORKS
+
+Any modified version or derivative work must:
+
+(a) Clearly identify modifications made to the original Software, including the identity of the modifier and the date of modification. This information may be included in the modified files or a separate CHANGES file.
+
+(b) Preserve all original copyright notices and required attribution.
+
+(c) Remain subject to the attribution requirements of this license for all portions derived from the Software.
+
+The copyright of independently created modifications belongs to their respective authors, to the extent permitted by applicable law.
+
+Independent components that do not contain or derive from the Software may be distributed under separate licensing terms.
 
 5. NAME AND ENDORSEMENT
 
-You may not use the name "SimpleShop" or the author's name to endorse or
-promote a derivative work without written permission, except as needed
-to give the attribution required above.
+Neither the name "SimpleShop" nor the name of the original author may be used to imply endorsement, sponsorship, or official affiliation with a derivative work without prior written permission.
+
+This restriction does not prevent the use of these names when necessary to provide the attribution required by this license.
 
 6. TERMINATION
 
-Your rights under this license terminate automatically if you breach it.
-They are reinstated if you correct the breach within 30 days of
-receiving notice from the author. Recipients who received the Software
-from you in compliance with this license keep their own rights as long as
-they comply.
+Any rights granted under this license automatically terminate if a person or organization fails to comply with its terms.
+
+If the violation is corrected within 30 days of receiving written notification from the copyright holder, the rights granted under this license are reinstated, subject to continued compliance.
+
+Termination of one recipient's rights does not automatically terminate the rights of other recipients who obtained the Software in compliance with this license.
 
 7. NO WARRANTY
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+THE AUTHOR DOES NOT GUARANTEE THAT THE SOFTWARE WILL BE ERROR-FREE, SECURE, OR SUITABLE FOR ANY PARTICULAR USE.
 
 8. LIMITATION OF LIABILITY
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR SHALL NOT BE LIABLE
-FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT,
-OR OTHERWISE, ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE AUTHOR SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF, INABILITY TO USE, MODIFICATION OF, OR DISTRIBUTION OF THE SOFTWARE.
+
+NOTHING IN THIS LICENSE EXCLUDES OR LIMITS LIABILITY WHERE SUCH EXCLUSION OR LIMITATION IS PROHIBITED BY APPLICABLE LAW.
 
 9. GOVERNING LAW
 
-This license is governed by the laws of Italy. The courts of [your city],
-Italy have jurisdiction, without prejudice to any mandatory consumer
-protection rules that apply to you.
+This license shall be governed by and interpreted in accordance with the laws of Italy, subject to applicable mandatory laws and jurisdiction rules.
 
-10. GENERAL
+Nothing in this section limits any rights or protections that cannot legally be excluded under applicable law.
 
-If any provision is unenforceable, the rest remains in effect. For
-permissions beyond this license, contact the author at [your email].
+10. GENERAL PROVISIONS
+
+(a) Severability
+
+If any provision of this license is found to be invalid or unenforceable, the remaining provisions shall remain in effect to the maximum extent permitted by law.
+
+(b) Entire agreement
+
+This license represents the terms under which the Software is made available, unless a separate written agreement signed by the copyright holder provides otherwise.
+
+(c) Additional permissions
+
+The copyright holder may grant additional permissions or exceptions to this license in writing.
+
+For permissions beyond this license, contact:
+
+forzanapoli6969104@gmail.com
+
+(d) No additional restrictions
+
+Recipients may not impose additional restrictions that prevent other recipients from exercising the rights expressly granted by this license.
+
+---
+
+END OF SIMPLESHOP ATTRIBUTION LICENSE (SSAL) v2.0
