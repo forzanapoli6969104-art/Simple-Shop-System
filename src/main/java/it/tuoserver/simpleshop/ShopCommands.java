@@ -2,11 +2,13 @@ package it.tuoserver.simpleshop;
 
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
+import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -35,7 +37,84 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     sender.sendMessage(shop.getMessage("solo-giocatori"));
                     return true;
                 }
-                shop.openShop((Player) sender);
+                Player shopPlayer = (Player) sender;
+                if (args.length > 0) {
+                    StringBuilder query = new StringBuilder();
+                    for (int i = 0; i < args.length; i++) {
+                        query.append(args[i]);
+                        if (i < args.length - 1) query.append(" ");
+                    }
+                    shop.openSearchResults(shopPlayer, query.toString(), 0);
+                } else {
+                    shop.openCategoriesMenu(shopPlayer);
+                }
+                return true;
+
+            case "sell":
+                if (!(sender instanceof Player)) {
+                    sender.sendMessage(shop.getMessage("solo-giocatori"));
+                    return true;
+                }
+                Player seller = (Player) sender;
+
+                if (args.length > 0 && args[0].equalsIgnoreCase("hand")) {
+                    ItemStack handItem = seller.getInventory().getItemInMainHand();
+                    if (handItem == null || handItem.getType().isAir()) {
+                        seller.sendMessage(shop.getMessage("sell-mano-vuota"));
+                        return true;
+                    }
+                    if (handItem.hasItemMeta()) {
+                        seller.sendMessage(shop.getMessage("sell-custom-bloccato"));
+                        return true;
+                    }
+                    ShopManager.ShopItem itemInfo = shop.getItemByMaterial(handItem.getType());
+                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) {
+                        seller.sendMessage(shop.getMessage("vendita-disabilitata"));
+                        return true;
+                    }
+                    int qty = handItem.getAmount();
+                    double gain = itemInfo.getSellPrice() * qty;
+                    seller.getInventory().setItemInMainHand(null);
+                    economy.addBalance(seller.getUniqueId(), gain);
+
+                    seller.sendMessage(shop.getMessage("vendita-riuscita")
+                            .replace("{quantita}", String.valueOf(qty))
+                            .replace("{oggetto}", shop.color(itemInfo.getDisplayName()))
+                            .replace("{prezzo}", economy.format(gain))
+                            .replace("{valuta}", currency));
+                    seller.playSound(seller.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.5f);
+                    return true;
+                }
+
+                // Sell all sellable items in slots 0-35 (skips armor and offhand)
+                int totalSold = 0;
+                double totalEarned = 0.0;
+
+                for (int i = 0; i < 36; i++) {
+                    ItemStack invItem = seller.getInventory().getItem(i);
+                    if (invItem == null || invItem.getType().isAir() || invItem.hasItemMeta()) continue;
+
+                    ShopManager.ShopItem itemInfo = shop.getItemByMaterial(invItem.getType());
+                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) continue;
+
+                    int amt = invItem.getAmount();
+                    totalSold += amt;
+                    totalEarned += itemInfo.getSellPrice() * amt;
+                    seller.getInventory().setItem(i, null);
+                }
+
+                if (totalSold == 0) {
+                    seller.sendMessage(shop.getMessage("sell-vuoto"));
+                    seller.playSound(seller.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
+                    return true;
+                }
+
+                economy.addBalance(seller.getUniqueId(), totalEarned);
+                seller.sendMessage(shop.getMessage("sell-riuscito")
+                        .replace("{quantita}", String.valueOf(totalSold))
+                        .replace("{prezzo}", economy.format(totalEarned))
+                        .replace("{valuta}", currency));
+                seller.playSound(seller.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.5f);
                 return true;
 
             case "shopreload":
@@ -44,6 +123,7 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 plugin.reloadConfig();
+                shop.reloadItems();
                 sender.sendMessage(shop.getMessage("reload"));
                 return true;
 
@@ -184,7 +264,11 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
         List<String> suggestions = new ArrayList<>();
         String cmd = command.getName().toLowerCase();
 
-        if (cmd.equals("eco")) {
+        if (cmd.equals("sell") && args.length == 1) {
+            for (String sub : Arrays.asList("all", "hand")) {
+                if (sub.startsWith(args[0].toLowerCase())) suggestions.add(sub);
+            }
+        } else if (cmd.equals("eco")) {
             if (args.length == 1) {
                 for (String sub : Arrays.asList("give", "take", "set")) {
                     if (sub.startsWith(args[0].toLowerCase())) suggestions.add(sub);
