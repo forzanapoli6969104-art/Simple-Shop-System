@@ -1,0 +1,30 @@
+name: Compila SimpleShop JAR
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout codice
+        uses: actions/checkout@v4
+
+      - name: Configura Java 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Compila con Maven
+        run: mvn -B package --file pom.xml
+
+      - name: Carica file JAR compilato
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleShop-1.0
+          path: target/SimpleShop-1.0.jar
