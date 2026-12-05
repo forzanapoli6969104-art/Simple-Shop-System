@@ -1,0 +1,77 @@
+# Soldi che riceve un giocatore alla prima entrata nel server
+soldi-iniziali: 100.0
+
+# Simbolo o nome della valuta
+valuta: "$"
+
+# Impostazioni della finestra (GUI) dello shop
+gui:
+  titolo: "&8&lNegozio del Server"
+  # Numero di righe del baule (da 1 a 6. Esempio: 3 righe = 27 slot, numerati da 0 a 26)
+  righe: 3
+
+# Messaggi personalizzabili (usa & per i colori)
+messaggi:
+  prefisso: "&6&lSHOP &8» &r"
+  reload: "&aConfigurazione ricaricata con successo!"
+  nessun-permesso: "&cNon hai il permesso per eseguire questo comando."
+  solo-giocatori: "&cQuesto comando può essere usato solo in gioco."
+  giocatore-non-trovato: "&cGiocatore non trovato."
+  importo-non-valido: "&cInserisci un importo numerico maggiore di 0."
+  soldi-insufficienti: "&cNon hai abbastanza soldi! Ti servono &e{prezzo}{valuta}&c."
+  inventario-pieno: "&cIl tuo inventario è pieno! Libera uno slot prima di comprare."
+  oggetti-insufficienti: "&cNon hai abbastanza &e{oggetto} &cnel tuo inventario per vendere."
+  acquisto-riuscito: "&aHai comprato &e{quantita}x {oggetto} &aper &e{prezzo}{valuta}&a!"
+  vendita-riuscita: "&aHai venduto &e{quantita}x {oggetto} &aper &e{prezzo}{valuta}&a!"
+  acquisto-disabilitato: "&cQuesto oggetto non può essere acquistato."
+  vendita-disabilitata: "&cQuesto oggetto non può essere venduto."
+  saldo-personale: "&7Il tuo saldo attuale è: &a{soldi}{valuta}"
+  saldo-altro: "&7Il saldo di &e{giocatore} &7è: &a{soldi}{valuta}"
+  pagamento-inviato: "&aHai inviato &e{importo}{valuta} &aa &e{giocatore}&a."
+  pagamento-ricevuto: "&aHai ricevuto &e{importo}{valuta} &ada &e{giocatore}&a."
+  pagamento-se-stesso: "&cNon puoi inviare soldi a te stesso."
+  eco-aggiornato: "&aSaldo di &e{giocatore} &aaggiornato a &e{soldi}{valuta}&a."
+
+# Lista degli oggetti nello shop
+# Imposta prezzo-acquisto: -1 se non vuoi che sia comprabile
+# Imposta prezzo-vendita: -1 se non vuoi che sia vendibile
+# Nomi materiali validi per 1.16.1: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html
+oggetti:
+  diamante:
+    slot: 11
+    materiale: DIAMOND
+    nome: "&b&lDiamante"
+    quantita: 1
+    prezzo-acquisto: 150.0
+    prezzo-vendita: 75.0
+    lore:
+      - "&7Un prezioso diamante puro."
+      - ""
+      - "&aClick Sinistro: &fCompra per &e{prezzo_acquisto}{valuta}"
+      - "&cClick Destro: &fVendi per &e{prezzo_vendita}{valuta}"
+
+  lingotto_ferro:
+    slot: 13
+    materiale: IRON_INGOT
+    nome: "&f&lLingotto di Ferro"
+    quantita: 8
+    prezzo-acquisto: 40.0
+    prezzo-vendita: 20.0
+    lore:
+      - "&7Pacchetto da {quantita} lingotti."
+      - ""
+      - "&aClick Sinistro: &fCompra per &e{prezzo_acquisto}{valuta}"
+      - "&cClick Destro: &fVendi per &e{prezzo_vendita}{valuta}"
+
+  mela_oro:
+    slot: 15
+    materiale: GOLDEN_APPLE
+    nome: "&6&lMela d'Oro"
+    quantita: 1
+    prezzo-acquisto: 80.0
+    prezzo-vendita: -1
+    lore:
+      - "&7Ottima per rigenerare vita in battaglia."
+      - ""
+      - "&aClick Sinistro: &fCompra per &e{prezzo_acquisto}{valuta}"
+      - "&8Questo oggetto non è vendibile."
