@@ -20,6 +20,8 @@ public class SimpleShop extends JavaPlugin implements Listener {
 
         ShopCommands commands = new ShopCommands(this, economyManager, shopManager);
         getCommand("shop").setExecutor(commands);
+        getCommand("sell").setExecutor(commands);
+        getCommand("sell").setTabCompleter(commands);
         getCommand("shopreload").setExecutor(commands);
         getCommand("soldi").setExecutor(commands);
         getCommand("paga").setExecutor(commands);
@@ -30,7 +32,7 @@ public class SimpleShop extends JavaPlugin implements Listener {
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getPluginManager().registerEvents(shopManager, this);
 
-        getLogger().info("SimpleShop abilitato con successo!");
+        getLogger().info("SimpleShop abilitato con successo! Catalogo 1.16.1 caricato.");
     }
 
     @Override
