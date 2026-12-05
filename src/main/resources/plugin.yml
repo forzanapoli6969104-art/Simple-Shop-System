@@ -3,14 +3,18 @@ version: 1.0
 main: it.tuoserver.simpleshop.SimpleShop
 api-version: 1.16
 author: TuoNome
-description: Sistema di Shop e Economia personalizzabile
+description: Sistema di Shop completo 1.16.1 con categorie, ricerca ed economia
 
 commands:
   shop:
-    description: Apre il negozio del server
-    usage: /shop
+    description: Apre il negozio del server o cerca un oggetto
+    usage: /shop [cerca]
+  sell:
+    description: Vende gli oggetti nel tuo inventario o in mano
+    usage: /sell [hand|all]
+    aliases: [vendi]
   shopreload:
-    description: Ricarica il file config.yml dello shop
+    description: Ricarica config.yml e items.yml dello shop
     usage: /shopreload
     permission: simpleshop.admin
   soldi:
