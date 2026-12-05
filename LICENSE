@@ -1,54 +1,81 @@
-Simple Shop System Attribution License (SSAL) v1.0
+SimpleShop Attribution License (SSAL) v1.1
 
-Copyright (c) 2026 Federico Fernetti/forzanapoli6969104-art
+Copyright (c) 2026 Federico Fernetti (https://github.com/forzanapoli6969104-art)
 
-All rights reserved.
+1. GRANT OF PERMISSION
 
-1. Ownership
+Permission is granted, free of charge, to any person obtaining a copy of
+this software and associated files (the "Software") to use, copy, modify,
+merge, publish, distribute, sublicense, and sell copies of the Software,
+including for commercial purposes, subject to the conditions below.
 
-The original source code of SimpleShop is the intellectual property of its original author, Federico Fernetti/forzanapoli6969104-art.
+2. ATTRIBUTION CONDITIONS
 
-All copyrights and intellectual property rights remain with the original author.
+If you distribute the Software or any derivative work, in source or
+compiled form, you must:
 
-2. Permission to Use
+(a) retain all copyright notices and include a copy of this license;
 
-Permission is granted to use, study, copy, modify and redistribute this software, provided that all the conditions of this license are respected.
+(b) include the following notice in your README or equivalent
+    documentation:
+    "This project includes SimpleShop by Federico Fernetti
+    (https://github.com/forzanapoli6969104-art), licensed under the
+    SimpleShop Attribution License."
 
-3. Mandatory Attribution
+(c) if your project is an application used by end users, display the
+    credit "Based on SimpleShop" with a link to
+    https://github.com/forzanapoli6969104-art on an About, Credits, or
+    footer page reachable within two clicks of the main page.
 
-Anyone who uses, copies, modifies, redistributes or incorporates any portion of the original SimpleShop source code into another project MUST:
+You may not remove, hide, or alter copyright notices or attribution.
 
-- Clearly credit the original author.
-- Include a visible reference to the original project.
-- Preserve all existing copyright notices.
-- Include a copy of this license in redistributed versions.
+3. HOSTED USE
 
-The attribution must be reasonably visible and accessible to users or developers of the derived project.
+If you run the Software (modified or not) to provide a service to others
+without distributing copies of it, only condition 2(c) applies. You are
+not required to publish your source code.
 
-Removing, hiding or deliberately altering copyright notices is strictly prohibited.
+4. MODIFICATIONS
 
-4. Modified Versions
+Modified files must carry a prominent notice stating that they were
+changed, by whom, and when, or the changes must be listed in a CHANGES
+file. You keep the copyright in your own modifications and may license
+them under additional terms, provided the portions derived from the
+Software remain under this license.
 
-Modified versions and derivative works must clearly distinguish their modifications from the original SimpleShop code.
+5. NAME AND ENDORSEMENT
 
-Modifying the source code does not transfer ownership of the original code.
+You may not use the name "SimpleShop" or the author's name to endorse or
+promote a derivative work without written permission, except as needed
+to give the attribution required above.
 
-5. Unauthorized Use
+6. TERMINATION
 
-Any use of the original code that violates the conditions of this license is unauthorized.
+Your rights under this license terminate automatically if you breach it.
+They are reinstated if you correct the breach within 30 days of
+receiving notice from the author. Recipients who received the Software
+from you in compliance with this license keep their own rights as long as
+they comply.
 
-The original author reserves the right to pursue available legal remedies, including civil legal action and, where legally applicable, criminal proceedings.
+7. NO WARRANTY
 
-6. No Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
 
-This software is provided "AS IS", without warranty of any kind, express or implied.
+8. LIMITATION OF LIABILITY
 
-The author shall not be held liable for damages arising from the use of this software, to the maximum extent permitted by applicable law.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR SHALL NOT BE LIABLE
+FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT,
+OR OTHERWISE, ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
 
-7. Acceptance
+9. GOVERNING LAW
 
-By using, copying, modifying or redistributing this software, you agree to comply with the terms of this license.
+This license is governed by the laws of Italy. The courts of [your city],
+Italy have jurisdiction, without prejudice to any mandatory consumer
+protection rules that apply to you.
 
----
+10. GENERAL
 
-For permissions beyond the scope of this license, contact the original author.
+If any provision is unenforceable, the rest remains in effect. For
+permissions beyond this license, contact the author at [your email].
