@@ -242,13 +242,15 @@ public class ShopManager implements Listener {
 
         YamlConfiguration cfg = new YamlConfiguration();
         Set<String> excluded = new HashSet<>(Arrays.asList(
-                "AIR", "CAVE_AIR", "VOID_AIR", "BEDROCK", "BARRIER",
+                "AIR", "CAVE_AIR", "VOID_AIR", "BEDROCK", "BARRIER", "LIGHT",
                 "COMMAND_BLOCK", "CHAIN_COMMAND_BLOCK", "REPEATING_COMMAND_BLOCK",
                 "COMMAND_BLOCK_MINECART", "STRUCTURE_BLOCK", "STRUCTURE_VOID",
-                "JIGSAW", "DEBUG_STICK", "KNOWLEDGE_BOOK", "SPAWNER",
+                "JIGSAW", "DEBUG_STICK", "KNOWLEDGE_BOOK", "SPAWNER", "TRIAL_SPAWNER",
+                "VAULT", "REINFORCED_DEEPSLATE", "BUDDING_AMETHYST", "FROGSPAWN",
                 "END_PORTAL_FRAME", "PETRIFIED_OAK_SLAB", "FARMLAND",
-                "GRASS_PATH", "CHORUS_PLANT", "DRAGON_EGG",
-                "POTION", "SPLASH_POTION", "LINGERING_POTION",
+                "GRASS_PATH", "DIRT_PATH", "CHORUS_PLANT", "DRAGON_EGG",
+                "TEST_BLOCK", "TEST_INSTANCE_BLOCK",
+                "POTION", "SPLASH_POTION", "LINGERING_POTION", "OMINOUS_BOTTLE",
                 "TIPPED_ARROW", "FILLED_MAP", "WRITTEN_BOOK", "ENCHANTED_BOOK"
         ));
 
@@ -280,49 +282,68 @@ public class ShopManager implements Listener {
         String n = mat.name();
 
         if (n.endsWith("_SWORD") || n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE")
-                || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || n.equals("BOW")
-                || n.equals("CROSSBOW") || n.equals("SHIELD") || n.equals("TRIDENT")
-                || n.equals("ARROW") || n.equals("SPECTRAL_ARROW") || n.equals("TOTEM_OF_UNDYING")) {
+                || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || n.endsWith("_SPEAR")
+                || n.equals("MACE") || n.equals("BOW") || n.equals("CROSSBOW")
+                || n.equals("SHIELD") || n.equals("TRIDENT") || n.equals("ARROW")
+                || n.equals("SPECTRAL_ARROW") || n.equals("TOTEM_OF_UNDYING")
+                || n.equals("WIND_CHARGE") || n.equals("WOLF_ARMOR")
+                || n.endsWith("_HORSE_ARMOR") || n.endsWith("_NAUTILUS_ARMOR")) {
             return "combattimento";
         }
 
         if (n.endsWith("_PICKAXE") || n.endsWith("_AXE") || n.endsWith("_SHOVEL")
                 || n.endsWith("_HOE") || n.equals("FISHING_ROD") || n.equals("FLINT_AND_STEEL")
-                || n.equals("SHEARS") || n.equals("COMPASS") || n.equals("CLOCK")
-                || n.equals("LEAD") || n.equals("NAME_TAG") || n.equals("SADDLE")
-                || n.equals("ELYTRA") || n.endsWith("BUCKET") || n.endsWith("_ON_A_STICK")) {
+                || n.equals("SHEARS") || n.equals("COMPASS") || n.equals("RECOVERY_COMPASS")
+                || n.equals("CLOCK") || n.equals("SPYGLASS") || n.equals("BRUSH")
+                || n.equals("GOAT_HORN") || n.equals("LEAD") || n.equals("NAME_TAG")
+                || n.equals("SADDLE") || n.equals("ELYTRA") || n.endsWith("BUCKET")
+                || n.endsWith("_ON_A_STICK") || n.endsWith("BUNDLE") || n.endsWith("_HARNESS")) {
             return "attrezzi";
         }
 
-        if (n.endsWith("_ORE") || n.equals("DIAMOND") || n.equals("DIAMOND_BLOCK")
+        if (n.endsWith("_ORE") || n.startsWith("RAW_") || n.equals("DIAMOND") || n.equals("DIAMOND_BLOCK")
                 || n.equals("EMERALD") || n.equals("EMERALD_BLOCK") || n.equals("IRON_INGOT")
                 || n.equals("IRON_BLOCK") || n.equals("IRON_NUGGET") || n.equals("GOLD_INGOT")
-                || n.equals("GOLD_BLOCK") || n.equals("GOLD_NUGGET") || n.equals("NETHERITE_INGOT")
-                || n.equals("NETHERITE_BLOCK") || n.equals("NETHERITE_SCRAP") || n.equals("ANCIENT_DEBRIS")
+                || n.equals("GOLD_BLOCK") || n.equals("GOLD_NUGGET") || n.equals("COPPER_INGOT")
+                || n.equals("COPPER_NUGGET") || n.equals("COPPER_BLOCK") || n.equals("WAXED_COPPER_BLOCK")
+                || n.equals("NETHERITE_INGOT") || n.equals("NETHERITE_BLOCK")
+                || n.equals("NETHERITE_SCRAP") || n.equals("ANCIENT_DEBRIS")
                 || n.equals("COAL") || n.equals("CHARCOAL") || n.equals("COAL_BLOCK")
                 || n.equals("LAPIS_LAZULI") || n.equals("LAPIS_BLOCK") || n.equals("REDSTONE")
                 || n.equals("REDSTONE_BLOCK") || n.equals("QUARTZ") || n.contains("QUARTZ_")
+                || n.equals("AMETHYST_SHARD") || n.equals("AMETHYST_BLOCK") || n.equals("ECHO_SHARD")
+                || n.equals("HEAVY_CORE") || n.equals("DISC_FRAGMENT_5") || n.equals("RESIN_CLUMP")
+                || n.equals("RESIN_BRICK") || n.endsWith("_SMITHING_TEMPLATE")
+                || n.equals("TRIAL_KEY") || n.equals("OMINOUS_TRIAL_KEY")
+                || n.equals("HEART_OF_THE_SEA") || n.equals("NAUTILUS_SHELL")
+                || n.equals("PRISMARINE_SHARD") || n.equals("PRISMARINE_CRYSTALS")
+                || n.equals("PHANTOM_MEMBRANE") || n.endsWith("SCUTE")
                 || n.equals("FLINT") || n.equals("CLAY_BALL") || n.equals("BRICK") || n.equals("NETHER_BRICK")) {
             return "minerali";
         }
 
         if (n.contains("REDSTONE") || n.contains("PISTON") || n.equals("REPEATER")
                 || n.equals("COMPARATOR") || n.equals("OBSERVER") || n.equals("HOPPER")
-                || n.equals("DROPPER") || n.equals("DISPENSER") || n.equals("LEVER")
-                || n.equals("TRIPWIRE_HOOK") || n.equals("DAYLIGHT_DETECTOR") || n.equals("TARGET")
-                || n.equals("LECTERN") || n.equals("NOTE_BLOCK") || n.equals("JUKEBOX")
-                || n.equals("TNT") || n.endsWith("_BUTTON") || n.endsWith("_PRESSURE_PLATE")
-                || n.endsWith("_DOOR") || n.endsWith("_TRAPDOOR") || n.endsWith("_FENCE_GATE")
-                || n.endsWith("RAIL") || n.endsWith("_MINECART") || n.equals("MINECART")
-                || n.endsWith("_BOAT")) {
+                || n.equals("DROPPER") || n.equals("DISPENSER") || n.equals("CRAFTER")
+                || n.contains("COPPER_BULB") || n.equals("LIGHTNING_ROD")
+                || n.contains("SCULK_SENSOR") || n.equals("SCULK_SHRIEKER")
+                || n.equals("LEVER") || n.equals("TRIPWIRE_HOOK") || n.equals("DAYLIGHT_DETECTOR")
+                || n.equals("TARGET") || n.equals("LECTERN") || n.equals("NOTE_BLOCK")
+                || n.equals("JUKEBOX") || n.equals("TNT") || n.endsWith("_BUTTON")
+                || n.endsWith("_PRESSURE_PLATE") || n.endsWith("_DOOR") || n.endsWith("_TRAPDOOR")
+                || n.endsWith("_FENCE_GATE") || n.endsWith("RAIL") || n.endsWith("_MINECART")
+                || n.equals("MINECART") || n.endsWith("_BOAT") || n.endsWith("_CHEST_BOAT")
+                || n.endsWith("_RAFT") || n.endsWith("_CHEST_RAFT")) {
             return "redstone";
         }
 
-        if (mat.isEdible() || n.equals("WHEAT") || n.endsWith("_SEEDS") || n.equals("COCOA_BEANS")
-                || n.equals("SUGAR_CANE") || n.equals("CACTUS") || n.equals("BAMBOO")
-                || n.equals("KELP") || n.equals("SEA_PICKLE") || n.equals("NETHER_WART")
-                || n.equals("EGG") || n.equals("SUGAR") || n.equals("CAKE")
-                || n.equals("BONE_MEAL") || n.equals("HAY_BLOCK") || n.endsWith("_SAPLING")) {
+        if (mat.isEdible() || n.equals("WHEAT") || n.endsWith("_SEEDS") || n.equals("PITCHER_POD")
+                || n.equals("COCOA_BEANS") || n.equals("SUGAR_CANE") || n.equals("CACTUS")
+                || n.equals("BAMBOO") || n.equals("KELP") || n.equals("SEA_PICKLE")
+                || n.equals("NETHER_WART") || n.equals("EGG") || n.equals("SUGAR")
+                || n.equals("CAKE") || n.equals("HONEY_BOTTLE") || n.equals("HONEYCOMB")
+                || n.equals("BONE_MEAL") || n.equals("HAY_BLOCK") || n.endsWith("_SAPLING")
+                || n.endsWith("_PROPAGULE")) {
             return "cibo";
         }
 
@@ -332,7 +353,7 @@ public class ShopManager implements Listener {
                 || n.contains("GHAST") || n.contains("WITHER") || n.contains("ENDER")
                 || n.contains("END_") || n.contains("PURPUR") || n.contains("CHORUS")
                 || n.contains("SHULKER") || n.contains("OBSIDIAN") || n.equals("RESPAWN_ANCHOR")
-                || n.equals("LODESTONE") || n.equals("SHROOMLIGHT")) {
+                || n.equals("LODESTONE") || n.equals("SHROOMLIGHT") || n.equals("BREEZE_ROD")) {
             return "nether_end";
         }
 
@@ -346,14 +367,22 @@ public class ShopManager implements Listener {
     private double calculateDefaultBuyPrice(Material mat, String category) {
         String n = mat.name();
 
+        if (n.equals("MACE")) return 6000.0;
+        if (n.equals("HEAVY_CORE")) return 5000.0;
+        if (n.equals("ELYTRA")) return 3000.0;
+        if (n.equals("RECOVERY_COMPASS")) return 2600.0;
         if (n.equals("BEACON")) return 2500.0;
         if (n.equals("NETHER_STAR")) return 2000.0;
-        if (n.equals("ELYTRA")) return 3000.0;
+        if (n.equals("NETHERITE_UPGRADE_SMITHING_TEMPLATE")) return 1500.0;
+        if (n.endsWith("_SMITHING_TEMPLATE")) return 500.0;
         if (n.equals("TOTEM_OF_UNDYING")) return 1000.0;
         if (n.equals("ENCHANTED_GOLDEN_APPLE")) return 800.0;
         if (n.equals("GOLDEN_APPLE")) return 80.0;
         if (n.equals("TRIDENT")) return 600.0;
         if (n.equals("HEART_OF_THE_SEA") || n.equals("CONDUIT")) return 750.0;
+        if (n.equals("OMINOUS_TRIAL_KEY")) return 600.0;
+        if (n.equals("TRIAL_KEY")) return 250.0;
+        if (n.equals("ECHO_SHARD")) return 300.0;
         if (n.equals("NETHERITE_BLOCK")) return 7200.0;
         if (n.equals("NETHERITE_INGOT")) return 800.0;
         if (n.equals("ANCIENT_DEBRIS") || n.equals("NETHERITE_SCRAP")) return 200.0;
@@ -362,9 +391,13 @@ public class ShopManager implements Listener {
         if (n.equals("EMERALD_BLOCK")) return 900.0;
         if (n.equals("EMERALD")) return 100.0;
         if (n.equals("GOLD_BLOCK")) return 225.0;
-        if (n.equals("GOLD_INGOT")) return 25.0;
+        if (n.equals("GOLD_INGOT") || n.equals("RAW_GOLD")) return 25.0;
         if (n.equals("IRON_BLOCK")) return 135.0;
-        if (n.equals("IRON_INGOT")) return 15.0;
+        if (n.equals("IRON_INGOT") || n.equals("RAW_IRON")) return 15.0;
+        if (n.equals("COPPER_BLOCK") || n.equals("WAXED_COPPER_BLOCK")) return 90.0;
+        if (n.equals("COPPER_INGOT") || n.equals("RAW_COPPER")) return 10.0;
+        if (n.equals("AMETHYST_BLOCK")) return 60.0;
+        if (n.equals("AMETHYST_SHARD")) return 15.0;
         if (n.equals("COAL_BLOCK")) return 45.0;
         if (n.equals("COAL") || n.equals("CHARCOAL")) return 5.0;
         if (n.equals("LAPIS_BLOCK")) return 54.0;
@@ -377,9 +410,14 @@ public class ShopManager implements Listener {
         if (n.equals("SHULKER_SHELL")) return 150.0;
         if (n.equals("ENDER_PEARL")) return 60.0;
         if (n.equals("ENDER_EYE")) return 90.0;
+        if (n.equals("BREEZE_ROD")) return 80.0;
+        if (n.equals("WIND_CHARGE")) return 25.0;
         if (n.equals("BLAZE_ROD")) return 40.0;
         if (n.equals("BLAZE_POWDER")) return 22.0;
         if (n.contains("OBSIDIAN")) return 20.0;
+        if (n.endsWith("BUNDLE")) return 50.0;
+        if (n.equals("SPYGLASS") || n.equals("BRUSH")) return 40.0;
+        if (n.equals("CRAFTER")) return 80.0;
         if (n.startsWith("MUSIC_DISC_")) return 120.0;
 
         if (category.equals("combattimento") || category.equals("attrezzi")) {
@@ -388,6 +426,7 @@ public class ShopManager implements Listener {
             if (n.startsWith("GOLDEN_")) return 60.0;
             if (n.startsWith("CHAINMAIL_")) return 50.0;
             if (n.startsWith("IRON_")) return 45.0;
+            if (n.startsWith("COPPER_")) return 25.0;
             if (n.startsWith("STONE_")) return 10.0;
             if (n.startsWith("WOODEN_") || n.startsWith("LEATHER_")) return 6.0;
             return 35.0;
@@ -437,7 +476,7 @@ public class ShopManager implements Listener {
 
         double discount = getDiscountPercent();
         List<String> searchLore = new ArrayList<>();
-        searchLore.add(color("&7Cerca tra tutti gli oggetti di Minecraft 1.16.1"));
+        searchLore.add(color("&7Cerca tra tutti gli oggetti del server"));
         if (discount > 0) {
             searchLore.add(color("&6&lSCONTO ATTIVO: &a-" + economy.format(discount) + "% su tutto!"));
         }
