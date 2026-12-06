@@ -16,9 +16,9 @@ SimpleShop is a Minecraft plugin designed to provide an easy-to-use shopping sys
 
 ## Compatibility
 
-- **Minecraft:** 1.16.1
+- **Minecraft:** 1.16.1/1.21.11
 - **Server software:** Paper / Spigot (compatibility depends on the plugin build).
-- **Language:** Java 8
+- **Language:** Java 8/java 21
 
 ## Installation
 
