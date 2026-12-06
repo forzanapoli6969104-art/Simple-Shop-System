@@ -1,4 +1,3 @@
-
 package it.tuoserver.simpleshop;
 
 import org.bukkit.inventory.Inventory;
@@ -13,7 +12,13 @@ public class GuiHolder implements InventoryHolder {
         ADMIN_MAIN,
         ADMIN_PLAYERS,
         ADMIN_PLAYER_DETAIL,
-        ADMIN_OWNER_PERMS
+        ADMIN_OWNER_PERMS,
+        CONFIG_MAIN,
+        CONFIG_OWNERS,
+        CONFIG_DISCOUNT,
+        CONFIG_ITEMS_CATS,
+        CONFIG_ITEMS_LIST,
+        CONFIG_ITEM_EDIT
     }
 
     private final Type type;
