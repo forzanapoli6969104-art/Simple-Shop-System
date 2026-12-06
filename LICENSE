@@ -1,12 +1,18 @@
-SimpleShop Attribution License (SSAL) v2.1
+SimpleShop Attribution License (SSAL) v2.2
 
 Copyright (c) 2026 Federico Fernetti
-Original project: https://github.com/forzanapoli6969104-art
+Project URL: https://github.com/forzanapoli6969104-art
 
 0. DEFINITIONS
 
+"Author" means Federico Fernetti, the copyright holder of the Software.
+
+"Project URL" means the official repository URL listed in the copyright
+notice above (or any updated official repository URL published by the
+Author).
+
 "Software" means the SimpleShop source code and associated files made
-available by the author under this license.
+available by the Author under this license.
 
 "Derivative Work" means any work that modifies, adapts, or translates
 the Software, or that contains or is derived from any non-trivial
@@ -16,15 +22,13 @@ A work does not become a Derivative Work solely because it
 communicates with, interoperates with, or is distributed alongside
 the Software.
 
-"Author" means Federico Fernetti, the copyright holder of the Software.
-
 1. GRANT OF PERMISSION
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of the Software to use, reproduce, modify, merge, publish,
-distribute, sublicense, and sell copies of the Software and Derivative
-Works, including for commercial purposes, subject to the terms and
-conditions of this license.
+distribute, and sell copies of the Software and Derivative Works,
+including for commercial purposes, subject to the terms and conditions of
+this license.
 
 2. ATTRIBUTION REQUIREMENTS
 
@@ -42,25 +46,23 @@ to the Author, as follows:
 
 (c) Documentation attribution
     The README or equivalent documentation of any project containing or
-    derived from the Software must include this notice:
+    derived from the Software must include the following notice along
+    with the Project URL:
 
     "This project includes or is based on SimpleShop by Federico
-    Fernetti (https://github.com/forzanapoli6969104-art), licensed
-    under the SimpleShop Attribution License (SSAL)."
+    Fernetti, licensed under the SimpleShop Attribution License (SSAL)."
 
 (d) Application and plugin attribution
     If the Software is incorporated into an application, plugin, game
     mod, or other software intended for end users, the following credit
-    must be displayed in a reasonably accessible location:
+    must be displayed in a reasonably accessible location, accompanied
+    by a link or the full Project URL:
 
     "Based on SimpleShop by Federico Fernetti"
 
-    The credit must include a link or the full URL:
-    https://github.com/forzanapoli6969104-art
-
     Acceptable locations include an About page, Credits page, footer,
     in-application information screen, startup message or console
-    output, plugin information page, or documentation.
+    output, plugin information page, or user documentation.
 
 (e) No removal or concealment
     No person may remove, conceal, misrepresent, or alter the original
@@ -76,10 +78,9 @@ operator must:
 (a) preserve the original copyright notices within the Software;
 
 (b) provide attribution in publicly accessible documentation, a credits
-    page, or an equivalent location; and
+    page, or an equivalent user-facing location; and
 
-(c) include a link or the full URL of the original SimpleShop
-    repository.
+(c) include a link or the full Project URL.
 
 Operating the Software in this way does not, by itself, create an
 obligation to publish source code.
@@ -144,12 +145,11 @@ EXCLUSION OR LIMITATION IS PROHIBITED BY APPLICABLE LAW.
 
 9. GOVERNING LAW
 
-This license is governed by and interpreted in accordance
-with the laws of Italy, subject to applicable mandatory
-laws and jurisdiction rules.
+This license is governed by and interpreted in accordance with the laws
+of Italy, subject to applicable mandatory laws and jurisdiction rules.
 
-Nothing in this section limits any rights or protections
-that cannot legally be excluded under applicable law.
+Nothing in this section limits any rights or protections that cannot
+legally be excluded under applicable law.
 
 10. GENERAL PROVISIONS
 
@@ -165,8 +165,9 @@ that cannot legally be excluded under applicable law.
 
 (c) Additional permissions
     The Author may grant additional permissions or exceptions to this
-    license in writing. For permissions beyond this license, contact:
-    forzanapoli6969104@gmail.com
+    license in writing. To request permissions beyond this license,
+    contact the Author through the official channels listed at the
+    Project URL.
 
 (d) No additional restrictions on the Software
     You may not impose additional restrictions that prevent other
@@ -177,4 +178,4 @@ that cannot legally be excluded under applicable law.
 
 ---
 
-END OF SIMPLESHOP ATTRIBUTION LICENSE (SSAL) v2.1
+END OF SIMPLESHOP ATTRIBUTION LICENSE (SSAL) v2.2
