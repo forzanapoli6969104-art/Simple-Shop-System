@@ -23,14 +23,16 @@ public class SmpCommands implements CommandExecutor, TabCompleter {
     private final KitDailyManager kitDaily;
     private final AuctionManager auction;
     private final AdminSmpManager adminSmp;
+    private final ConfigMenuManager configMenu;
 
     public SmpCommands(SimpleShop plugin, RankClanManager rankClan, KitDailyManager kitDaily,
-                       AuctionManager auction, AdminSmpManager adminSmp) {
+                       AuctionManager auction, AdminSmpManager adminSmp, ConfigMenuManager configMenu) {
         this.plugin = plugin;
         this.rankClan = rankClan;
         this.kitDaily = kitDaily;
         this.auction = auction;
         this.adminSmp = adminSmp;
+        this.configMenu = configMenu;
     }
 
     @Override
@@ -38,6 +40,15 @@ public class SmpCommands implements CommandExecutor, TabCompleter {
         String cmd = command.getName().toLowerCase();
 
         switch (cmd) {
+            case "info":
+                sendInfoHelp(sender, args);
+                return true;
+
+            case "shopconfig":
+                if (!(sender instanceof Player)) return true;
+                configMenu.openMainConfigMenu((Player) sender);
+                return true;
+
             case "setrank":
                 if (!sender.hasPermission("simpleshop.admin")) {
                     sender.sendMessage(color("&cSolo gli OP possono usare questo comando."));
@@ -396,12 +407,59 @@ public class SmpCommands implements CommandExecutor, TabCompleter {
         return false;
     }
 
+    private void sendInfoHelp(CommandSender sender, String[] args) {
+        String section = args.length > 0 ? args[0].toLowerCase() : "1";
+
+        if (section.equals("admin")) {
+            sender.sendMessage(color("&4&l=== GUIDA COMANDI ADMIN / OWNER ==="));
+            sender.sendMessage(color("&e/shopconfig &8- &fApre il menu config (Owner, Sconti Shop e Prezzi)."));
+            sender.sendMessage(color("&e/admin &8- &fApre il pannello admin (cura, TP, giorno, permessi OP)."));
+            sender.sendMessage(color("&e/setrank <player> <rango> &8- &fAssegna un rango a un giocatore."));
+            sender.sendMessage(color("&e/createrank <nome> <priorita> <prefisso> &8- &fCrea un nuovo rango."));
+            sender.sendMessage(color("&e/prefix <set|clear> <player> [testo] &8- &fImposta prefisso custom."));
+            sender.sendMessage(color("&e/suffix <set|clear> <player> [testo] &8- &fImposta suffisso custom."));
+            sender.sendMessage(color("&e/eco <give|take|set> <player> <importo> &8- &fGestisce i soldi."));
+            sender.sendMessage(color("&e/setspawn &8- &fImposta il punto di spawn del server."));
+            sender.sendMessage(color("&e/shopreload &8- &fRicarica tutte le configurazioni."));
+            return;
+        }
+
+        if (section.equals("2")) {
+            sender.sendMessage(color("&6&l=== GUIDA COMANDI SMP (Pag. 2/2) ==="));
+            sender.sendMessage(color("&e/clan <create|invite|accept|leave|kick|info> &8- &fGestisci il tuo clan."));
+            sender.sendMessage(color("&e/cc <messaggio> &8- &fScrivi nella chat privata del tuo clan."));
+            sender.sendMessage(color("&e/sethome [nome] &8- &fSalva una casa nella tua posizione."));
+            sender.sendMessage(color("&e/home [nome] &8- &fTeletrasportati a una casa salvata."));
+            sender.sendMessage(color("&e/delhome [nome] &8- &fElimina una casa salvata."));
+            sender.sendMessage(color("&e/spawn &8- &fTorna allo spawn principale del server."));
+            sender.sendMessage(color("&e/tpa <giocatore> &8- &fChiedi di teletrasportarti da un giocatore."));
+            sender.sendMessage(color("&e/tpaccept &8| &e/tpdeny &8- &fAccetta o rifiuta una richiesta TPA."));
+            sender.sendMessage(color("&7Scrivi &e/info 1 &7per economia/shop" + (sender.hasPermission("simpleshop.admin") ? " o &e/info admin &7per i comandi staff." : ".")));
+            return;
+        }
+
+        sender.sendMessage(color("&6&l=== GUIDA COMANDI SMP (Pag. 1/2) ==="));
+        sender.sendMessage(color("&e/shop [cerca] &8- &fApre il negozio del server o cerca un oggetto."));
+        sender.sendMessage(color("&e/sell [hand|all] &8- &fVende gli oggetti in mano o tutto l'inventario."));
+        sender.sendMessage(color("&e/ah &8| &e/ah sell <prezzo> &8- &fApre la Casa d'Aste o mette in vendita."));
+        sender.sendMessage(color("&e/soldi [giocatore] &8- &fControlla il tuo saldo o quello di altri."));
+        sender.sendMessage(color("&e/paga <giocatore> <importo> &8- &fInvia soldi a un altro giocatore."));
+        sender.sendMessage(color("&e/kit [nome] &8- &fRiscatta il kit giornaliero del tuo rango."));
+        sender.sendMessage(color("&e/daily &8- &fRiscatta le ricompense giornaliere."));
+        sender.sendMessage(color("&e/stats [giocatore] &8- &fMostra uccisioni, morti e blocchi scavati."));
+        sender.sendMessage(color("&e/rules &8- &fMostra il regolamento del server."));
+        sender.sendMessage(color("&7Scrivi &e/info 2 &7per clan, case e teletrasporti" + (sender.hasPermission("simpleshop.admin") ? " o &e/info admin &7per i comandi staff." : ".")));
+    }
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         String cmd = command.getName().toLowerCase();
         List<String> list = new ArrayList<>();
 
-        if (cmd.equals("setrank")) {
+        if (cmd.equals("info") && args.length == 1) {
+            list.addAll(Arrays.asList("1", "2"));
+            if (sender.hasPermission("simpleshop.admin")) list.add("admin");
+        } else if (cmd.equals("setrank")) {
             if (args.length == 1) addOnlinePlayers(list, args[0]);
             else if (args.length == 2) list.addAll(rankClan.getRankIds());
         } else if (cmd.equals("prefix") || cmd.equals("suffix")) {
