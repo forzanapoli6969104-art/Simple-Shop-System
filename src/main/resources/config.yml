@@ -1,5 +1,6 @@
-# Nome esatto del proprietario (Owner) che può decidere cosa possono fare gli altri OP nel pannello /admin
-owner: "TuoNomeInGame"
+# Lista degli Owner del server (possono gestire /shopconfig e decidere i permessi degli OP)
+owners:
+  - "TuoNomeInGame"
 
 # Soldi che riceve un giocatore alla prima entrata nel server
 soldi-iniziali: 100.0
@@ -9,6 +10,10 @@ valuta: "$"
 
 # Rango iniziale assegnato automaticamente ai nuovi giocatori
 rango-iniziale: "starter"
+
+# Impostazioni sconto globale dello shop (modificabile anche in gioco con /shopconfig)
+shop:
+  sconto: 0.0
 
 # Pannello Informativo laterale (Scoreboard a destra)
 # Placeholder disponibili: {player}, {rank}, {prefix}, {suffix}, {clan}, {money}, {kills}, {deaths}, {online}
@@ -40,7 +45,7 @@ regole:
   - "&e4. &fNon spammare in chat o pubblicizzare altri server."
   - "&e5. &fDivertiti e collabora con il tuo clan!"
 
-# Permessi che l'Owner concede agli OP nel pannello /admin (modificabili anche in gioco dal menu Owner!)
+# Permessi che l'Owner concede agli OP nel pannello /admin e /shopconfig
 admin-panel:
   permessi-op:
     gestisci-giocatori: true
