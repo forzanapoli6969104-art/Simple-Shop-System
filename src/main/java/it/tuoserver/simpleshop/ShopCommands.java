@@ -73,12 +73,13 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                         return true;
                     }
                     ShopManager.ShopItem itemInfo = shop.getItemByMaterial(handItem.getType());
-                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) {
+                    double unitSell = itemInfo != null ? shop.getEffectiveSellPrice(itemInfo) : -1;
+                    if (itemInfo == null || unitSell <= 0) {
                         seller.sendMessage(shop.getMessage("vendita-disabilitata"));
                         return true;
                     }
                     int qty = handItem.getAmount();
-                    double gain = itemInfo.getSellPrice() * qty;
+                    double gain = Math.round(unitSell * qty * 100.0) / 100.0;
                     seller.getInventory().setItemInMainHand(null);
                     economy.addBalance(seller.getUniqueId(), gain);
                     rankClanManager.updateAllPlayersVisuals();
@@ -100,11 +101,12 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     if (invItem == null || invItem.getType().isAir() || invItem.hasItemMeta()) continue;
 
                     ShopManager.ShopItem itemInfo = shop.getItemByMaterial(invItem.getType());
-                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) continue;
+                    double unitSell = itemInfo != null ? shop.getEffectiveSellPrice(itemInfo) : -1;
+                    if (itemInfo == null || unitSell <= 0) continue;
 
                     int amt = invItem.getAmount();
                     totalSold += amt;
-                    totalEarned += itemInfo.getSellPrice() * amt;
+                    totalEarned += unitSell * amt;
                     seller.getInventory().setItem(i, null);
                 }
 
@@ -114,6 +116,7 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     return true;
                 }
 
+                totalEarned = Math.round(totalEarned * 100.0) / 100.0;
                 economy.addBalance(seller.getUniqueId(), totalEarned);
                 rankClanManager.updateAllPlayersVisuals();
                 seller.sendMessage(shop.getMessage("sell-riuscito")
