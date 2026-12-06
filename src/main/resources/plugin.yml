@@ -1,9 +1,9 @@
 name: SimpleShop
-version: 2.0
+version: 2.1
 main: it.tuoserver.simpleshop.SimpleShop
 api-version: 1.16
 author: TuoNome
-description: Core SMP completo 1.16.1 con Shop, Aste, Clan, Ranghi, Kit, Scoreboard e Pannello Admin
+description: Core SMP completo 1.16.1 con Shop, Aste, Clan, Ranghi, Kit, Scoreboard e Config GUI
 
 commands:
   shop:
@@ -17,6 +17,10 @@ commands:
     description: Ricarica tutte le configurazioni del plugin
     usage: /shopreload
     permission: simpleshop.admin
+  shopconfig:
+    description: Apre il menu di configurazione in gioco (Owner/Admin)
+    usage: /shopconfig
+    aliases: [smpconfig, config]
   soldi:
     description: Controlla il tuo saldo o quello di un altro giocatore
     usage: /soldi [giocatore]
@@ -70,6 +74,10 @@ commands:
     description: Mostra il regolamento del server
     usage: /rules
     aliases: [rule, regole]
+  info:
+    description: Mostra la lista completa dei comandi e a cosa servono
+    usage: /info [1|2|admin]
+    aliases: [help, aiuto, comandi]
   spawn:
     description: Teletrasporta allo spawn del server
     usage: /spawn
