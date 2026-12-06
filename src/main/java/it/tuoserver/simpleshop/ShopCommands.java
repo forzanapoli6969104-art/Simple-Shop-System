@@ -19,11 +19,16 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
     private final SimpleShop plugin;
     private final EconomyManager economy;
     private final ShopManager shop;
+    private final RankClanManager rankClanManager;
+    private final KitDailyManager kitDailyManager;
 
-    public ShopCommands(SimpleShop plugin, EconomyManager economy, ShopManager shop) {
+    public ShopCommands(SimpleShop plugin, EconomyManager economy, ShopManager shop,
+                        RankClanManager rankClanManager, KitDailyManager kitDailyManager) {
         this.plugin = plugin;
         this.economy = economy;
         this.shop = shop;
+        this.rankClanManager = rankClanManager;
+        this.kitDailyManager = kitDailyManager;
     }
 
     @Override
@@ -68,14 +73,16 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                         return true;
                     }
                     ShopManager.ShopItem itemInfo = shop.getItemByMaterial(handItem.getType());
-                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) {
+                    double unitSell = itemInfo != null ? shop.getEffectiveSellPrice(itemInfo) : -1;
+                    if (itemInfo == null || unitSell <= 0) {
                         seller.sendMessage(shop.getMessage("vendita-disabilitata"));
                         return true;
                     }
                     int qty = handItem.getAmount();
-                    double gain = itemInfo.getSellPrice() * qty;
+                    double gain = Math.round(unitSell * qty * 100.0) / 100.0;
                     seller.getInventory().setItemInMainHand(null);
                     economy.addBalance(seller.getUniqueId(), gain);
+                    rankClanManager.updateAllPlayersVisuals();
 
                     seller.sendMessage(shop.getMessage("vendita-riuscita")
                             .replace("{quantita}", String.valueOf(qty))
@@ -86,7 +93,6 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     return true;
                 }
 
-                // Sell all sellable items in slots 0-35 (skips armor and offhand)
                 int totalSold = 0;
                 double totalEarned = 0.0;
 
@@ -95,11 +101,12 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     if (invItem == null || invItem.getType().isAir() || invItem.hasItemMeta()) continue;
 
                     ShopManager.ShopItem itemInfo = shop.getItemByMaterial(invItem.getType());
-                    if (itemInfo == null || itemInfo.getSellPrice() <= 0) continue;
+                    double unitSell = itemInfo != null ? shop.getEffectiveSellPrice(itemInfo) : -1;
+                    if (itemInfo == null || unitSell <= 0) continue;
 
                     int amt = invItem.getAmount();
                     totalSold += amt;
-                    totalEarned += itemInfo.getSellPrice() * amt;
+                    totalEarned += unitSell * amt;
                     seller.getInventory().setItem(i, null);
                 }
 
@@ -109,7 +116,9 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                     return true;
                 }
 
+                totalEarned = Math.round(totalEarned * 100.0) / 100.0;
                 economy.addBalance(seller.getUniqueId(), totalEarned);
+                rankClanManager.updateAllPlayersVisuals();
                 seller.sendMessage(shop.getMessage("sell-riuscito")
                         .replace("{quantita}", String.valueOf(totalSold))
                         .replace("{prezzo}", economy.format(totalEarned))
@@ -124,6 +133,9 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                 }
                 plugin.reloadConfig();
                 shop.reloadItems();
+                rankClanManager.reload();
+                kitDailyManager.reload();
+                rankClanManager.updateAllPlayersVisuals();
                 sender.sendMessage(shop.getMessage("reload"));
                 return true;
 
@@ -194,6 +206,7 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                 }
 
                 economy.addBalance(receiver.getUniqueId(), payAmount);
+                rankClanManager.updateAllPlayersVisuals();
                 payer.sendMessage(shop.getMessage("pagamento-inviato")
                         .replace("{importo}", economy.format(payAmount))
                         .replace("{valuta}", currency)
@@ -249,6 +262,7 @@ public class ShopCommands implements CommandExecutor, TabCompleter {
                         return true;
                 }
 
+                rankClanManager.updateAllPlayersVisuals();
                 double updated = economy.getBalance(targetEco.getUniqueId());
                 sender.sendMessage(shop.getMessage("eco-aggiornato")
                         .replace("{giocatore}", targetEco.getName() != null ? targetEco.getName() : args[1])

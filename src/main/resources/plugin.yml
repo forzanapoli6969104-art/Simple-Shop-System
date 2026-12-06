@@ -1,9 +1,9 @@
 name: SimpleShop
-version: 1.0
+version: 2.1
 main: it.tuoserver.simpleshop.SimpleShop
 api-version: 1.16
 author: TuoNome
-description: Sistema di Shop completo 1.16.1 con categorie, ricerca ed economia
+description: Core SMP completo 1.16.1 con Shop, Aste, Clan, Ranghi, Kit, Scoreboard e Config GUI
 
 commands:
   shop:
@@ -14,9 +14,13 @@ commands:
     usage: /sell [hand|all]
     aliases: [vendi]
   shopreload:
-    description: Ricarica config.yml e items.yml dello shop
+    description: Ricarica tutte le configurazioni del plugin
     usage: /shopreload
     permission: simpleshop.admin
+  shopconfig:
+    description: Apre il menu di configurazione in gioco (Owner/Admin)
+    usage: /shopconfig
+    aliases: [smpconfig, config]
   soldi:
     description: Controlla il tuo saldo o quello di un altro giocatore
     usage: /soldi [giocatore]
@@ -29,8 +33,77 @@ commands:
     description: Gestisce i soldi dei giocatori (Admin)
     usage: /eco <give|take|set> <giocatore> <importo>
     permission: simpleshop.admin
+  setrank:
+    description: Imposta il rango di un giocatore
+    usage: /setrank <giocatore> <rango>
+  createrank:
+    description: Crea o modifica un rango
+    usage: /createrank <nome> <priorita> <prefisso>
+  prefix:
+    description: Imposta o rimuove il prefisso personalizzato di un giocatore
+    usage: /prefix <set|clear> <giocatore> [prefisso]
+  suffix:
+    description: Imposta o rimuove il suffisso personalizzato di un giocatore
+    usage: /suffix <set|clear> <giocatore> [suffisso]
+  clan:
+    description: Gestisci il tuo clan
+    usage: /clan <create|invite|accept|leave|kick|disband|info|chat>
+  cc:
+    description: Scrivi nella chat del tuo clan
+    usage: /cc <messaggio>
+  kit:
+    description: Apre il menu dei kit giornalieri basati sul rango
+    usage: /kit [nome]
+    aliases: [kits]
+  daily:
+    description: Riscatta le ricompense giornaliere
+    usage: /daily
+    aliases: [giornaliero]
+  ah:
+    description: Apre la Casa d'Aste o mette in vendita un oggetto
+    usage: /ah [sell <prezzo>]
+    aliases: [asta, auction]
+  admin:
+    description: Apre il Pannello Admin (solo OP)
+    usage: /admin
+  stats:
+    description: Mostra le statistiche di un giocatore
+    usage: /stats [giocatore]
+    aliases: [stat]
+  rules:
+    description: Mostra il regolamento del server
+    usage: /rules
+    aliases: [rule, regole]
+  info:
+    description: Mostra la lista completa dei comandi e a cosa servono
+    usage: /info [1|2|admin]
+    aliases: [help, aiuto, comandi]
+  spawn:
+    description: Teletrasporta allo spawn del server
+    usage: /spawn
+  setspawn:
+    description: Imposta lo spawn del server
+    usage: /setspawn
+  home:
+    description: Teletrasporta alla tua casa
+    usage: /home [nome]
+  sethome:
+    description: Imposta una casa nella posizione attuale
+    usage: /sethome [nome]
+  delhome:
+    description: Elimina una casa salvata
+    usage: /delhome [nome]
+  tpa:
+    description: Chiedi di teletrasportarti da un giocatore
+    usage: /tpa <giocatore>
+  tpaccept:
+    description: Accetta una richiesta di teletrasporto
+    usage: /tpaccept
+  tpdeny:
+    description: Rifiuta una richiesta di teletrasporto
+    usage: /tpdeny
 
 permissions:
   simpleshop.admin:
-    description: Permette di usare /shopreload e /eco
+    description: Permette di usare i comandi admin
     default: op

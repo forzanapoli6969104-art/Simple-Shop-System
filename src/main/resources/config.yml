@@ -1,10 +1,72 @@
+# Lista degli Owner del server (possono gestire /shopconfig e decidere i permessi degli OP)
+owners:
+  - "TuoNomeInGame"
+
 # Soldi che riceve un giocatore alla prima entrata nel server
 soldi-iniziali: 100.0
 
 # Simbolo o nome della valuta
 valuta: "$"
 
-# Titoli delle finestre (GUI)
+# Rango iniziale assegnato automaticamente ai nuovi giocatori
+rango-iniziale: "starter"
+
+# Impostazioni sconto globale dello shop (modificabile anche in gioco con /shopconfig)
+shop:
+  sconto: 0.0
+
+# Pannello Informativo laterale (Scoreboard a destra)
+# Placeholder disponibili: {player}, {rank}, {prefix}, {suffix}, {clan}, {money}, {kills}, {deaths}, {online}
+scoreboard:
+  abilitata: true
+  titolo: "&6&lTUO SERVER SMP"
+  righe:
+    - "&7&m--------------------"
+    - "&fGiocatore: &e{player}"
+    - "&fRango: {rank}"
+    - "&fClan: &b{clan}"
+    - "&fSoldi: &a{money}{valuta}"
+    - ""
+    - "&fUccisioni: &c{kills} &8| &fMorti: &7{deaths}"
+    - "&fOnline: &e{online}"
+    - "&7&m--------------------"
+
+# Formato della chat: {clan}, {rank}, {prefix}, {player}, {suffix}, {message}
+chat:
+  abilitata: true
+  formato: "{clan}{rank} {prefix}&f{player}{suffix}&8: &f{message}"
+
+# Regolamento del server (/rules o /rule)
+regole:
+  - "&6&l=== REGOLAMENTO DEL SERVER ==="
+  - "&e1. &fRispetta tutti i giocatori e lo staff."
+  - "&e2. &fVietato usare hack, x-ray o cheat."
+  - "&e3. &fVietato il griefing nelle zone protette."
+  - "&e4. &fNon spammare in chat o pubblicizzare altri server."
+  - "&e5. &fDivertiti e collabora con il tuo clan!"
+
+# Permessi che l'Owner concede agli OP nel pannello /admin e /shopconfig
+admin-panel:
+  permessi-op:
+    gestisci-giocatori: true
+    gestisci-mondo: true
+    ricarica-plugin: true
+    annunci-globali: true
+
+# Ricompense giornaliere (/daily)
+daily:
+  soldi-tutti: 150.0
+  oggetti-tutti:
+    - "COOKED_BEEF:16"
+    - "GOLDEN_APPLE:2"
+
+# Impostazioni Casa d'Aste (/ah)
+aste:
+  prezzo-minimo: 1.0
+  prezzo-massimo: 1000000.0
+  massimo-aste-giocatore: 10
+
+# Titoli delle finestre (GUI) dello Shop
 gui:
   titolo-categorie: "&8&lNegozio &8- &0Categorie"
   titolo-categoria: "&8&lNegozio &8- &0{categoria} &8(Pag. {pagina})"
@@ -12,20 +74,20 @@ gui:
 
 # Messaggi personalizzabili (usa & per i colori)
 messaggi:
-  prefisso: "&6&lSHOP &8» &r"
-  reload: "&aConfigurazione e catalogo oggetti ricaricati con successo!"
+  prefisso: "&6&lSMP &8» &r"
+  reload: "&aTutte le configurazioni sono state ricaricate!"
   nessun-permesso: "&cNon hai il permesso per eseguire questo comando."
   solo-giocatori: "&cQuesto comando può essere usato solo in gioco."
   giocatore-non-trovato: "&cGiocatore non trovato."
   importo-non-valido: "&cInserisci un importo numerico maggiore di 0."
   soldi-insufficienti: "&cNon hai abbastanza soldi! Ti servono &e{prezzo}{valuta}&c."
-  inventario-pieno: "&cIl tuo inventario è pieno! Libera uno slot prima di comprare."
-  oggetti-insufficienti: "&cNon hai abbastanza &e{oggetto} &cnel tuo inventario per vendere."
+  inventario-pieno: "&cIl tuo inventario è pieno! Libera uno slot prima."
+  oggetti-insufficienti: "&cNon hai abbastanza &e{oggetto} &cnel tuo inventario."
   acquisto-riuscito: "&aHai comprato &e{quantita}x {oggetto} &aper &e{prezzo}{valuta}&a!"
   vendita-riuscita: "&aHai venduto &e{quantita}x {oggetto} &aper &e{prezzo}{valuta}&a!"
   acquisto-disabilitato: "&cQuesto oggetto non può essere acquistato."
   vendita-disabilitata: "&cQuesto oggetto non può essere venduto."
-  cerca-prompt: "&eScrivi in chat il nome dell'oggetto da cercare &7(oppure scrivi &cannulla &7per uscire):"
+  cerca-prompt: "&eScrivi in chat il nome dell'oggetto da cercare &7(oppure &cannulla&7):"
   cerca-annullata: "&cRicerca annullata."
   cerca-nessun-risultato: "&cNessun oggetto trovato per &e{ricerca}&c."
   sell-vuoto: "&cNon hai oggetti vendibili nel tuo inventario."

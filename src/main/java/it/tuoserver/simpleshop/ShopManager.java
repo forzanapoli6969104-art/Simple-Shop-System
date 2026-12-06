@@ -22,6 +22,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -70,13 +71,13 @@ public class ShopManager implements Listener {
         }
     }
 
-    private static class CategoryInfo {
-        final String id;
-        final String name;
-        final Material icon;
-        final int slot;
+    public static class CategoryInfo {
+        public final String id;
+        public final String name;
+        public final Material icon;
+        public final int slot;
 
-        CategoryInfo(String id, String name, Material icon, int slot) {
+        public CategoryInfo(String id, String name, Material icon, int slot) {
             this.id = id;
             this.name = name;
             this.icon = icon;
@@ -114,6 +115,72 @@ public class ShopManager implements Listener {
         categories.put("redstone", new CategoryInfo("redstone", "&4&lRedstone e Trasporti", Material.REDSTONE, 15));
         categories.put("nether_end", new CategoryInfo("nether_end", "&5&lNether ed End", Material.OBSIDIAN, 16));
         categories.put("varie", new CategoryInfo("varie", "&d&lDecorazioni e Varie", Material.PAINTING, 21));
+    }
+
+    public Collection<CategoryInfo> getCategories() {
+        return categories.values();
+    }
+
+    public CategoryInfo getCategory(String id) {
+        return categories.get(id);
+    }
+
+    public List<ShopItem> getItemsInCategory(String categoryId) {
+        List<ShopItem> list = itemsByCategory.get(categoryId);
+        return list != null ? list : Collections.<ShopItem>emptyList();
+    }
+
+    public List<ShopItem> searchItems(String query) {
+        String lower = query.toLowerCase().trim();
+        List<ShopItem> matches = new ArrayList<>();
+        for (ShopItem item : itemsByMaterial.values()) {
+            String strippedName = ChatColor.stripColor(color(item.getDisplayName())).toLowerCase();
+            String matName = item.getMaterial().name().toLowerCase().replace("_", " ");
+            if (strippedName.contains(lower) || matName.contains(lower)) {
+                matches.add(item);
+            }
+        }
+        Collections.sort(matches, new Comparator<ShopItem>() {
+            @Override
+            public int compare(ShopItem a, ShopItem b) {
+                return a.getMaterial().name().compareTo(b.getMaterial().name());
+            }
+        });
+        return matches;
+    }
+
+    public double getDiscountPercent() {
+        double raw = plugin.getConfig().getDouble("shop.sconto", 0.0);
+        return Math.max(0.0, Math.min(95.0, raw));
+    }
+
+    public double getEffectiveBuyPrice(ShopItem item) {
+        if (item.getBuyPrice() < 0) return -1;
+        double discount = getDiscountPercent();
+        if (discount <= 0) return item.getBuyPrice();
+        double mult = 1.0 - (discount / 100.0);
+        return Math.max(0.01, Math.round(item.getBuyPrice() * mult * 100.0) / 100.0);
+    }
+
+    public double getEffectiveSellPrice(ShopItem item) {
+        if (item.getSellPrice() < 0) return -1;
+        double effBuy = getEffectiveBuyPrice(item);
+        if (effBuy > 0 && item.getSellPrice() > effBuy) {
+            return Math.max(0.01, Math.round(effBuy * 0.9 * 100.0) / 100.0);
+        }
+        return item.getSellPrice();
+    }
+
+    public void updateItemPrices(Material mat, double newBuyPrice, double newSellPrice) {
+        String path = "items." + mat.name();
+        itemsConfig.set(path + ".prezzo-acquisto", newBuyPrice);
+        itemsConfig.set(path + ".prezzo-vendita", newSellPrice);
+        try {
+            itemsConfig.save(itemsFile);
+        } catch (IOException e) {
+            plugin.getLogger().severe("Errore nel salvataggio del prezzo in items.yml!");
+        }
+        loadOrGenerateItems();
     }
 
     public void reloadItems() {
@@ -368,11 +435,16 @@ public class ShopManager implements Listener {
             gui.setItem(cat.slot, makeIcon(cat.icon, color(cat.name), lore));
         }
 
-        gui.setItem(22, makeIcon(Material.COMPASS, color("&e&lCerca Oggetto"), Arrays.asList(
-                color("&7Cerca tra tutti gli oggetti di Minecraft 1.16.1"),
-                "",
-                color("&aClick per cercare in chat")
-        )));
+        double discount = getDiscountPercent();
+        List<String> searchLore = new ArrayList<>();
+        searchLore.add(color("&7Cerca tra tutti gli oggetti di Minecraft 1.16.1"));
+        if (discount > 0) {
+            searchLore.add(color("&6&lSCONTO ATTIVO: &a-" + economy.format(discount) + "% su tutto!"));
+        }
+        searchLore.add("");
+        searchLore.add(color("&aClick per cercare in chat"));
+
+        gui.setItem(22, makeIcon(Material.COMPASS, color("&e&lCerca Oggetto"), searchLore));
 
         player.openInventory(gui);
     }
@@ -393,29 +465,12 @@ public class ShopManager implements Listener {
     }
 
     public void openSearchResults(Player player, String query, int page) {
-        String lower = query.toLowerCase().trim();
-        List<ShopItem> matches = new ArrayList<>();
-
-        for (ShopItem item : itemsByMaterial.values()) {
-            String strippedName = ChatColor.stripColor(color(item.getDisplayName())).toLowerCase();
-            String matName = item.getMaterial().name().toLowerCase().replace("_", " ");
-            if (strippedName.contains(lower) || matName.contains(lower)) {
-                matches.add(item);
-            }
-        }
-
+        List<ShopItem> matches = searchItems(query);
         if (matches.isEmpty()) {
             player.sendMessage(getMessage("cerca-nessun-risultato").replace("{ricerca}", query));
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;
         }
-
-        Collections.sort(matches, new Comparator<ShopItem>() {
-            @Override
-            public int compare(ShopItem a, ShopItem b) {
-                return a.getMaterial().name().compareTo(b.getMaterial().name());
-            }
-        });
 
         String rawTitle = plugin.getConfig().getString("gui.titolo-ricerca", "&8&lRicerca: &0{ricerca} &8(Pag. {pagina})")
                 .replace("{ricerca}", query)
@@ -432,6 +487,7 @@ public class ShopManager implements Listener {
 
         Inventory gui = Bukkit.createInventory(new ShopHolder(type, categoryId, safePage, query), 54, title);
         String currency = plugin.getConfig().getString("valuta", "$");
+        double discount = getDiscountPercent();
 
         int start = safePage * pageSize;
         int end = Math.min(start + pageSize, items.size());
@@ -446,20 +502,26 @@ public class ShopManager implements Listener {
                 meta.setDisplayName(color(shopItem.getDisplayName()));
                 List<String> lore = new ArrayList<>();
                 int maxStack = shopItem.getMaterial().getMaxStackSize();
+                double effBuy = getEffectiveBuyPrice(shopItem);
+                double effSell = getEffectiveSellPrice(shopItem);
 
-                if (shopItem.getBuyPrice() >= 0) {
-                    lore.add(color("&aClick Sinistro: &fCompra 1x per &e" + economy.format(shopItem.getBuyPrice()) + currency));
+                if (effBuy >= 0) {
+                    if (discount > 0 && effBuy < shopItem.getBuyPrice()) {
+                        lore.add(color("&aClick Sinistro: &fCompra 1x per &8&m" + economy.format(shopItem.getBuyPrice()) + currency + "&r &e" + economy.format(effBuy) + currency + " &6(-" + economy.format(discount) + "%)"));
+                    } else {
+                        lore.add(color("&aClick Sinistro: &fCompra 1x per &e" + economy.format(effBuy) + currency));
+                    }
                     if (maxStack > 1) {
-                        lore.add(color("&aShift + Click Sinistro: &fCompra " + maxStack + "x per &e" + economy.format(shopItem.getBuyPrice() * maxStack) + currency));
+                        lore.add(color("&aShift + Click Sinistro: &fCompra " + maxStack + "x per &e" + economy.format(effBuy * maxStack) + currency));
                     }
                 } else {
                     lore.add(color("&8Acquisto disabilitato"));
                 }
 
-                if (shopItem.getSellPrice() >= 0) {
-                    lore.add(color("&cClick Destro: &fVendi 1x per &e" + economy.format(shopItem.getSellPrice()) + currency));
+                if (effSell >= 0) {
+                    lore.add(color("&cClick Destro: &fVendi 1x per &e" + economy.format(effSell) + currency));
                     if (maxStack > 1) {
-                        lore.add(color("&cShift + Click Destro: &fVendi " + maxStack + "x per &e" + economy.format(shopItem.getSellPrice() * maxStack) + currency));
+                        lore.add(color("&cShift + Click Destro: &fVendi " + maxStack + "x per &e" + economy.format(effSell * maxStack) + currency));
                     }
                 } else {
                     lore.add(color("&8Vendita disabilitata"));
@@ -535,7 +597,6 @@ public class ShopManager implements Listener {
             return;
         }
 
-        // Paginated ITEMS or SEARCH menu
         if (slot == 45 && event.getCurrentItem() != null && event.getCurrentItem().getType() == Material.ARROW) {
             player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 1.2f);
             if (holder.getMenuType() == ShopHolder.MenuType.ITEMS) {
@@ -617,7 +678,8 @@ public class ShopManager implements Listener {
     }
 
     private void handleBuy(Player player, ShopItem shopItem, int amount, String currency) {
-        if (shopItem.getBuyPrice() < 0) {
+        double unitBuy = getEffectiveBuyPrice(shopItem);
+        if (unitBuy < 0) {
             sendMessage(player, "acquisto-disabilitato");
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;
@@ -629,7 +691,7 @@ public class ShopManager implements Listener {
             return;
         }
 
-        double totalCost = shopItem.getBuyPrice() * amount;
+        double totalCost = Math.round(unitBuy * amount * 100.0) / 100.0;
         if (!economy.removeBalance(player.getUniqueId(), totalCost)) {
             player.sendMessage(getMessage("soldi-insufficienti")
                     .replace("{prezzo}", economy.format(totalCost))
@@ -648,7 +710,8 @@ public class ShopManager implements Listener {
     }
 
     private void handleSell(Player player, ShopItem shopItem, int amount, String currency) {
-        if (shopItem.getSellPrice() < 0) {
+        double unitSell = getEffectiveSellPrice(shopItem);
+        if (unitSell < 0) {
             sendMessage(player, "vendita-disabilitata");
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 1f, 1f);
             return;
@@ -663,7 +726,7 @@ public class ShopManager implements Listener {
         }
 
         int actualSellAmount = Math.min(amount, available);
-        double totalGain = shopItem.getSellPrice() * actualSellAmount;
+        double totalGain = Math.round(unitSell * actualSellAmount * 100.0) / 100.0;
 
         removeUnmodifiedItems(player.getInventory(), shopItem.getMaterial(), actualSellAmount);
         economy.addBalance(player.getUniqueId(), totalGain);
