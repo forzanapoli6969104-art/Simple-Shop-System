@@ -22,7 +22,6 @@ import org.bukkit.inventory.meta.SkullMeta;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -62,8 +61,21 @@ public class AdminSmpManager implements Listener {
     }
 
     public boolean isOwner(Player player) {
-        String configuredOwner = plugin.getConfig().getString("owner", "");
-        return !configuredOwner.isEmpty() && player.getName().equalsIgnoreCase(configuredOwner);
+        List<String> owners = plugin.getConfig().getStringList("owners");
+        for (String name : owners) {
+            if (player.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
+        String singleOwner = plugin.getConfig().getString("owner", "");
+        if (!singleOwner.isEmpty()) {
+            for (String name : singleOwner.split(",")) {
+                if (player.getName().equalsIgnoreCase(name.trim())) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public boolean hasAdminFeaturePermission(Player player, String featureKey) {
