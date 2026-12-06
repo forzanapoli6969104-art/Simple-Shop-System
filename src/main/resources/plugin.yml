@@ -1,9 +1,9 @@
 name: SimpleShop
-version: 2.1
+version: 2.2
 main: it.tuoserver.simpleshop.SimpleShop
-api-version: 1.16
+api-version: '1.21'
 author: TuoNome
-description: Core SMP completo 1.16.1 con Shop, Aste, Clan, Ranghi, Kit, Scoreboard e Config GUI
+description: Core SMP completo 1.21.11 con Shop, Aste, Clan, Ranghi, Kit, Scoreboard e Config GUI
 
 commands:
   shop:
